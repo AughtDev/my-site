@@ -1,5 +1,5 @@
 ---
-title: "Misadventures in Vibe Coding. #1 — Streaks and Cheat Weeks"
+title: "Misadventures in Vibe Coding #1 — Streaks and Cheat Weeks"
 description: "A simple list traversal problem that stumps every major LLM"
 ---
 # Misadventures in Vibe Coding #1 — Streaks and Cheat Weeks

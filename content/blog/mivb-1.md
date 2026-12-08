@@ -1,4 +1,5 @@
 ---
+date: 2025-10-17
 title: "Misadventures in Vibe Coding #1 — Streaks and Cheat Weeks"
 description: "A simple list traversal problem that stumps every major LLM"
 ---

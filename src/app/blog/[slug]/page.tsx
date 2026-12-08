@@ -1,58 +1,31 @@
 import React from "react";
-
-import path from "node:path";
-import * as fs from "node:fs";
+import {notFound} from "next/navigation";
 import BlogPostContent from "@/components/blog/BlogPostContent";
-import {convertMarkdownFileToHtml} from "@/utils/markdown";
+import {contentFilePath, convertMarkdownFileToHtml, listSlugs} from "@/utils/markdown";
 
-
-interface BlogPostProps {
-    params: {
-        slug: string
-    }
+interface PageProps {
+    params: Promise<{ slug: string }>
 }
 
+// Only the pages generated at build time exist; anything else is a 404.
+export const dynamicParams = false
 
-export async function generateStaticParams() {
-    try {
-        const posts_dir = path.join(process.cwd(), 'content', 'blog');
-        const filenames = fs.readdirSync(posts_dir);
-
-        return filenames.map((filename) => {
-            return {
-                slug: filename.replace(/\.md$/, '')
-            }
-        })
-    } catch {
-        return []
-    }
+export function generateStaticParams() {
+    return listSlugs("blog").map(slug => ({slug}))
 }
 
-export default async function BlogPost({params}: BlogPostProps) {
+export default async function BlogPost({params}: PageProps) {
     const {slug} = await params
 
-    const file_path = path.join(process.cwd(), 'content', 'blog', `${slug}.md`)
+    const file_path = contentFilePath("blog", slug)
+    if (!file_path) notFound()
 
-    const html_content = await convertMarkdownFileToHtml(
-        file_path
-         // fs.readFileSync(file_path, 'utf8')
-    )
-
-    if (!html_content) {
-        return (
-            <div className={"flex flex-col w-full items-center justify-center"}>
-                <p className={"text-lg"}>
-                    This blog post does not exist.
-                </p>
-            </div>
-        )
-    }
+    const html_content = await convertMarkdownFileToHtml(file_path)
+    if (!html_content) notFound()
 
     return (
         <div className={"flex flex-col w-full items-center"}>
             <BlogPostContent html_content={html_content}/>
         </div>
     )
-
 }
-

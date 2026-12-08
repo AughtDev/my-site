@@ -47,10 +47,6 @@ export default function BlogPostCard({blogpost: {slug, description, title, unix_
         }
     }, [is_hovered, theme]);
 
-    React.useEffect(() => {
-        console.log("the divider color is ", divider_color)
-    }, [divider_color]);
-
     return (
         <Link
             className={"w-full px-1"}

@@ -1,55 +1,31 @@
-import path from "node:path";
-import fs from "node:fs";
-import BlogPostContent from "@/components/blog/BlogPostContent";
 import React from "react";
-import {convertMarkdownFileToHtml} from "@/utils/markdown";
+import {notFound} from "next/navigation";
+import BlogPostContent from "@/components/blog/BlogPostContent";
+import {contentFilePath, convertMarkdownFileToHtml, listSlugs} from "@/utils/markdown";
 
-interface ProjectPageProps {
-    params: {
-        slug: string
-    }
+interface PageProps {
+    params: Promise<{ slug: string }>
 }
 
+// Only the pages generated at build time exist; anything else is a 404.
+export const dynamicParams = false
 
-export async function generateStaticParams() {
-    try {
-        const posts_dir = path.join(process.cwd(), 'content', 'projects');
-        const filenames = fs.readdirSync(posts_dir);
-
-        return filenames.map((filename) => {
-            return {
-                slug: filename.replace(/\.md$/, '')
-            }
-        })
-    } catch {
-        return []
-    }
+export function generateStaticParams() {
+    return listSlugs("projects").map(slug => ({slug}))
 }
 
-export default async function ProjectPage({params}: ProjectPageProps) {
+export default async function ProjectPage({params}: PageProps) {
     const {slug} = await params
 
-    const file_path = path.join(process.cwd(), 'content', 'projects', `${slug}.md`)
+    const file_path = contentFilePath("projects", slug)
+    if (!file_path) notFound()
 
-    const html_content = await convertMarkdownFileToHtml(
-        // fs.readFileSync(file_path, 'utf8')
-        file_path
-    )
-
-    if (!html_content) {
-        return (
-            <div className={"flex flex-col w-full items-center justify-center"}>
-                <p className={"text-lg"}>
-                    This project does not exist.
-                </p>
-            </div>
-        )
-    }
+    const html_content = await convertMarkdownFileToHtml(file_path)
+    if (!html_content) notFound()
 
     return (
         <div className={"flex flex-col w-full items-center"}>
             <BlogPostContent html_content={html_content}/>
         </div>
     )
-
 }

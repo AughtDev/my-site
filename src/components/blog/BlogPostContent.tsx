@@ -1,77 +1,66 @@
 "use client"
 import React from 'react';
-import useMediaType from "@/utils/hooks/useMediaType";
-
-interface BlogPostContentProps {
-    html_content: string;
-}
 
 const IMAGE_GAP = 8; // gap in pixels between images in a row
-export default function BlogPostContent({html_content}: BlogPostContentProps) {
-    const article_ref = React.useRef<HTMLElement>(null);
 
-    const {is_desktop, is_tablet} = useMediaType()
-    const article_class_name = React.useMemo(() => {
-        let class_name = "markdown pb-16"
-        if (is_desktop) {
-            class_name += " markdown-desktop w-4/6"
-        } else if (is_tablet) {
-            class_name += " markdown-tablet w-5/6 pt-20 px-2"
-        } else {
-            class_name += " markdown-mobile w-full pt-24 px-4"
-        }
-        return class_name
-    }, [is_desktop, is_tablet]);
+/**
+ * A markdown table row whose cells each hold a single image is laid out as a
+ * justified image strip: every image gets the same height and the row fills
+ * the article width.
+ */
+function layoutImageRows(container: HTMLElement) {
+    container.querySelectorAll('tr').forEach(row => {
+        const cells = Array.from(row.querySelectorAll('td,th'));
+        const is_image_row = cells.length > 0 &&
+            cells.every(cell => cell.children.length === 1 && cell.children[0].tagName === 'IMG')
+        if (!is_image_row) return
+
+        const row_el = row as HTMLElement
+        row_el.style.visibility = 'hidden'; // hide until sized, to prevent flicker
+        row_el.style.gap = `${IMAGE_GAP}px`;
+        row_el.style.justifyContent = "flex-start";
+        row_el.style.display = "flex";
+
+        const imgs = cells.map(cell => cell.children[0] as HTMLImageElement);
+        Promise.all(imgs.map(img => img.complete
+            ? Promise.resolve()
+            : new Promise(resolve => {
+                img.onload = resolve
+                img.onerror = resolve
+            })
+        )).then(() => {
+            const total_aspect = imgs.reduce((sum, img) => sum + img.naturalWidth / img.naturalHeight, 0);
+            const row_width = (row_el.offsetWidth || container.offsetWidth) - (imgs.length - 1) * IMAGE_GAP;
+            const target_height = row_width / total_aspect;
+            imgs.forEach(img => {
+                img.style.height = `${target_height}px`;
+                img.style.width = 'auto';
+                img.style.maxWidth = '100%';
+                img.style.objectFit = 'contain';
+                img.style.display = 'block';
+            });
+            row_el.style.visibility = 'visible';
+        });
+    });
+}
+
+export default function BlogPostContent({html_content}: { html_content: string }) {
+    const article_ref = React.useRef<HTMLElement>(null);
 
     React.useLayoutEffect(() => {
         const container = article_ref.current;
         if (!container) return;
 
-        // Find all table rows where every cell contains a single image
-        const rows = container.querySelectorAll('tr');
-        rows.forEach(row => {
-            const tds = Array.from(row.querySelectorAll('td,th'));
-            if (
-                tds.length > 0 &&
-                tds.every(td => td.children.length === 1 && td.children[0].tagName === 'IMG')
-            ) {
-                // Hide row to prevent flicker
-                (row as HTMLElement).style.visibility = 'hidden';
-                (row as HTMLElement).style.gap = `${IMAGE_GAP}px`;
-                (row as HTMLElement).style.justifyContent = "flex-start";
-                (row as HTMLElement).style.display = "flex";
-
-                // We have a row where every cell contains a single image
-                const imgs = tds.map(td => td.children[0] as HTMLImageElement);
-                // Wait for all images to load
-                Promise.all(imgs.map(img => {
-                    if (img.complete) return Promise.resolve();
-                    return new Promise(res => img.onload = res);
-                })).then(() => {
-                    // Calculate aspect ratios
-                    const aspectRatios = imgs.map(img => img.naturalWidth / img.naturalHeight);
-                    const totalAspect = aspectRatios.reduce((a, b) => a + b, 0);
-                    // Set height so that sum of widths at that height = row width
-                    const rowWidth = ((row as HTMLElement).offsetWidth || container.offsetWidth) - (imgs.length - 1) * IMAGE_GAP;
-                    const targetHeight = rowWidth / totalAspect;
-                    imgs.forEach(img => {
-                        img.style.height = `${targetHeight}px`;
-                        img.style.width = 'auto';
-                        img.style.maxWidth = '100%';
-                        img.style.objectFit = 'contain';
-                        img.style.display = 'block';
-                    });
-                    // Show row after adjustment
-                    (row as HTMLElement).style.visibility = 'visible';
-                });
-            }
-        });
-    }, [html_content, is_desktop, is_tablet])
+        layoutImageRows(container)
+        const observer = new ResizeObserver(() => layoutImageRows(container))
+        observer.observe(container)
+        return () => observer.disconnect()
+    }, [html_content])
 
     return (
-        <article ref={article_ref} style={{
-            maxWidth: "97vw"
-        }} className={article_class_name}>
+        <article
+            ref={article_ref}
+            className="markdown w-full max-w-[97vw] px-4 pt-24 pb-16 tab:w-5/6 tab:px-2 tab:pt-20 desk:w-4/6 desk:px-0 desk:pt-0">
             <div dangerouslySetInnerHTML={{__html: html_content}}/>
         </article>
     )

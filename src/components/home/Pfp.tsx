@@ -1,15 +1,11 @@
-"use client"
 import React from 'react';
 import ProfilePic from "@/components/globals/ProfilePic";
-import useMediaType from "@/utils/hooks/useMediaType";
 
+/** The large portrait beside the intro; desktop only (the header shows a small one elsewhere). */
 export default function Pfp() {
-    const {is_desktop} = useMediaType()
-
     return (
-        is_desktop ?
-            <div className={"flex-shrink-0"}>
-                <ProfilePic/>
-            </div> : null
+        <div className="hidden shrink-0 desk:block">
+            <ProfilePic/>
+        </div>
     )
 }

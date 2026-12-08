@@ -1,50 +1,33 @@
 import type {Metadata} from "next";
-import {Geist, Geist_Mono, Montserrat, Nunito, Open_Sans} from "next/font/google";
-import "./globals.scss";
+import {Open_Sans} from "next/font/google";
+import "./globals.css";
 import React from "react";
-import ThemeProvider from "@/components/theme/ThemeProvider";
-
-import {Inter, Quicksand} from "next/font/google"
-import SiteLayout from "@/components/layout";
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-});
+import SiteHeader from "@/components/layout/SiteHeader";
+import ContactLinks from "@/components/layout/ContactLinks";
 
 export const metadata: Metadata = {
-    title: "aughtdev",
-    description: "aughtdev.me",
+    metadataBase: new URL("https://www.aughtdev.me"),
+    title: {default: "aughtdev", template: "%s · aughtdev"},
+    description: "Aught's site: software, AI research and tinkering.",
 };
 
-const quicksand = Quicksand({
-    subsets: ['latin']
-})
-const inter = Open_Sans({
-    subsets: ['latin'],
-})
+const open_sans = Open_Sans({subsets: ['latin']})
 
-export default function RootLayout
-({children,}: Readonly<{
-    children: React.ReactNode;
-}>) {
+// Runs before first paint so the page never flashes the wrong theme.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`
+
+export default function RootLayout({children}: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" style={{
-            overflowX: "hidden"
-        }}>
-        <body
-            className={`relative ${inter.className} p-2`}
-            style={{width: '100%'}}>
-        <ThemeProvider>
-            <SiteLayout>
-                {children}
-            </SiteLayout>
-        </ThemeProvider>
+        <html lang="en" className="overflow-x-hidden" suppressHydrationWarning>
+        <head>
+            <script dangerouslySetInnerHTML={{__html: THEME_SCRIPT}}/>
+        </head>
+        <body className={`relative w-full p-2 ${open_sans.className}`}>
+        <SiteHeader/>
+        <main className="desk:ml-16 desk:mr-4 desk:pt-20">
+            {children}
+        </main>
+        <ContactLinks/>
         </body>
         </html>
     );

@@ -1,7 +1,5 @@
-"use client"
 import React from 'react';
 import ProjectCardV2 from "@/components/home/ProjectCardV2";
-import {useMediaQuery} from "react-responsive";
 
 export interface ProjectMetaData {
     title: string
@@ -14,50 +12,19 @@ export interface ProjectMetaData {
     img_src?: string
 }
 
-interface ProjectsProps {
-    projects: ProjectMetaData[]
-}
-
-export default function Projects({projects}: ProjectsProps) {
-    // const is_mobile = useMediaQuery({maxWidth: 564})
-    const is_wide_screen = useMediaQuery({minWidth: 1200})
-    const is_tablet = useMediaQuery({minWidth: 564, maxWidth: 1199})
-
-    const container_class_name = React.useMemo(() => {
-        let class_name = "flex flex-col items-center py-4 mt-4 px-4"
-        if (is_wide_screen) {
-            class_name += " w-9/12"
-        } else {
-            class_name += " w-6/6"
-        }
-        return class_name
-    }, [is_wide_screen]);
-    const num_grid_cols = React.useMemo(() => {
-        if (is_wide_screen) return 3;
-        if (is_tablet) return 2;
-        return 1;
-    }, [is_tablet, is_wide_screen]);
-    
-
+export default function Projects({projects}: { projects: ProjectMetaData[] }) {
     return (
-        <div className={container_class_name}>
-            <p className={"text-red-400 underline mb-4"} style={{fontSize: "2rem"}}>
-                Projects
-            </p>
-            <div
-                className={`grid gap-8 w-full mt-4`}
-                style={{
-                    gridTemplateColumns: `repeat(${num_grid_cols}, minmax(0, 1fr))`
-                }}
-            >
-                {projects.length > 0 ? projects.map(project => (
-                    <ProjectCardV2 key={project.slug} project={project}/>
-                )): (
-                    <div className={"w-full h-full flex items-center justify-center"}>
-                        <h2>No Projects Yet :(</h2>
-                    </div>
-                )}
-            </div>
+        <div className="mt-4 flex w-full flex-col items-center px-4 py-4 min-[1200px]:w-9/12">
+            <p className="mb-4 text-[2rem] text-red-400 underline">Projects</p>
+            {projects.length > 0 ? (
+                <div className="mt-4 grid w-full grid-cols-1 gap-8 tab:grid-cols-2 min-[1200px]:grid-cols-3">
+                    {projects.map(project => (
+                        <ProjectCardV2 key={project.slug} project={project}/>
+                    ))}
+                </div>
+            ) : (
+                <h2 className="mt-4">No Projects Yet :(</h2>
+            )}
         </div>
     )
 }

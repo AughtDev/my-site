@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "../styles/markdown.css";
+
+/* Dark mode follows the data-theme attribute set before first paint (see layout.tsx). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  /* The site's own breakpoints: phone < 564px <= tablet < 900px <= desktop. */
+  --breakpoint-tab: 564px;
+  --breakpoint-desk: 900px;
+}
+
+:root {
+  --background: rgb(255, 255, 255);
+  --foreground: rgb(0, 0, 0);
+  --glass: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme='dark'] {
+  --background: rgb(10, 10, 10);
+  --foreground: rgb(237, 237, 237);
+  --glass: rgba(0, 0, 0, 0.4);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-glass: var(--glass);
+}
+
+/* Shiki renders both themes; pick one per mode. */
+[data-theme='dark'] :is(pre, pre span) {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+[data-theme='light'] :is(pre, pre span) {
+  color: var(--shiki-light) !important;
+  background-color: var(--shiki-light-bg) !important;
+  font-style: var(--shiki-light-font-style) !important;
+  font-weight: var(--shiki-light-font-weight) !important;
+  text-decoration: var(--shiki-light-text-decoration) !important;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background 0.5s, color 0.5s;
+}
+
+svg#github-icon {
+  translate: -6px 0;
+  fill: var(--foreground);
+}
+
+svg#x-icon {
+  translate: -4px 0;
+  stroke: var(--foreground);
+  fill: var(--foreground);
+}

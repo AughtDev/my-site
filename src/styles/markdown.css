@@ -1,0 +1,381 @@
+/* Styles for rendered markdown posts. Phone: < 564px, tablet: 564-899px, desktop: >= 900px. */
+:root {
+  --highlight: #F66A74;
+  /* syntax colors */
+  --sh-class: #2d5e9d;
+  --sh-identifier: #354150;
+  --sh-sign: #8996a3;
+  --sh-property: #0550ae;
+  --sh-entity: #249a97;
+  --sh-jsxliterals: #6266d1;
+  --sh-string: #00a99a;
+  --sh-keyword: #f47067;
+  --sh-comment: #a19595;
+}
+article.markdown {
+  line-height: 1.8;
+}
+article.markdown h1 {
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 1.25rem;
+  line-height: 1;
+  margin-top: 0.3rem;
+  font-weight: 500;
+  font-size: 2.2rem;
+}
+article.markdown h1::before {
+  content: "H1";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-weight: 600;
+  font-family: "Arial", serif;
+  font-size: 1.75rem;
+  scale: 0.9 1;
+  color: var(--highlight);
+  opacity: 0.3;
+}
+article.markdown h2 {
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 1.1rem;
+  line-height: 1;
+  margin-top: 0.6rem;
+  font-weight: 500;
+  font-size: 1.95rem;
+}
+article.markdown h2::before {
+  content: "H2";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-weight: 600;
+  font-family: "Arial", serif;
+  font-size: 1.6rem;
+  scale: 0.9 1;
+  color: var(--highlight);
+  opacity: 0.3;
+}
+article.markdown h3 {
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 0.95rem;
+  line-height: 1;
+  margin-top: 0.9rem;
+  font-weight: 500;
+  font-size: 1.7rem;
+}
+article.markdown h3::before {
+  content: "H3";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-weight: 600;
+  font-family: "Arial", serif;
+  font-size: 1.45rem;
+  scale: 0.9 1;
+  color: var(--highlight);
+  opacity: 0.3;
+}
+article.markdown h4 {
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 0.8rem;
+  line-height: 1;
+  margin-top: 1.2rem;
+  font-weight: 500;
+  font-size: 1.45rem;
+}
+article.markdown h4::before {
+  content: "H4";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-weight: 600;
+  font-family: "Arial", serif;
+  font-size: 1.3rem;
+  scale: 0.9 1;
+  color: var(--highlight);
+  opacity: 0.3;
+}
+article.markdown h5 {
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 0.65rem;
+  line-height: 1;
+  margin-top: 1.5rem;
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+article.markdown h5::before {
+  content: "H5";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-weight: 600;
+  font-family: "Arial", serif;
+  font-size: 1.15rem;
+  scale: 0.9 1;
+  color: var(--highlight);
+  opacity: 0.3;
+}
+article.markdown h6 {
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+  margin-top: 1.8rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+article.markdown h6::before {
+  content: "H6";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-weight: 600;
+  font-family: "Arial", serif;
+  font-size: 1rem;
+  scale: 0.9 1;
+  color: var(--highlight);
+  opacity: 0.3;
+}
+article.markdown ul, article.markdown ol {
+  padding-left: 2rem;
+  margin: 1rem 0;
+}
+article.markdown ul li, article.markdown ol li {
+  margin: 0.8rem 0;
+  line-height: 1.6;
+}
+article.markdown ul li::before {
+  position: absolute;
+  content: "•";
+  color: var(--highlight);
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+article.markdown p {
+  margin: 1rem 0;
+}
+article.markdown ul li::marker, article.markdown ol li::marker {
+  color: var(--highlight);
+  opacity: 0.6;
+}
+article.markdown table {
+  width: 100%;
+}
+article.markdown table tr {
+  width: 100%;
+}
+article.markdown img {
+  border-radius: 8px;
+  margin: 2rem 0;
+  max-height: 100vh;
+}
+article.markdown strong, article.markdown em {
+  color: var(--highlight);
+}
+article.markdown hr {
+  border: none;
+  border-top: 2px solid var(--highlight);
+  opacity: 0.1;
+  margin: 1rem 0;
+}
+article.markdown figure {
+  position: relative;
+}
+article.markdown figure div.code-header {
+  position: sticky;
+  z-index: 2;
+  width: 100%;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding-top: 0.3rem;
+  color: var(--highlight);
+}
+article.markdown figure hr {
+  position: sticky;
+  left: 0;
+  transform: translateX(-1rem);
+  padding: 0;
+  margin: 0.2rem 0.2rem 0.4rem;
+  width: 50%;
+  border: none;
+  border-top: 1px solid var(--sh-class);
+  opacity: 0.8;
+}
+article.markdown figure button[aria-label="Copy code"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 25px;
+  width: 25px;
+  margin-top: 0.7rem;
+  cursor: pointer;
+}
+article.markdown figure button[aria-label="Copy code"]:hover svg.not-copied {
+  transition: color 0.3s, opacity 0.3s;
+  color: var(--highlight);
+  opacity: 0.7;
+}
+article.markdown figure button[aria-label="Copy code"] svg.copied {
+  color: mediumseagreen;
+  display: none;
+}
+article.markdown figure button[aria-label="Copy code"] svg.not-copied {
+  display: block;
+  color: var(--sh-class);
+  transition: color 0.3s, opacity 0.3s;
+}
+article.markdown figure button[aria-label="Copy code"].rehype-pretty-copied svg.copied {
+  display: block;
+}
+article.markdown figure button[aria-label="Copy code"].rehype-pretty-copied svg.not-copied {
+  display: none;
+}
+article.markdown figure pre {
+  position: relative;
+  border-radius: 16px;
+  padding: 0 1rem 1rem 1rem;
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Tablet */
+@media (min-width: 564px) and (max-width: 899.98px) {
+  article.markdown h1 {
+    font-size: 1.8rem;
+    padding-left: 1.6rem;
+  }
+  article.markdown h1::before {
+    font-size: 1.2rem;
+  }
+  article.markdown h2 {
+    font-size: 1.6rem;
+    padding-left: 1.6rem;
+  }
+  article.markdown h2::before {
+    font-size: 1.08rem;
+  }
+  article.markdown h3 {
+    font-size: 1.4rem;
+    padding-left: 1.6rem;
+  }
+  article.markdown h3::before {
+    font-size: 0.96rem;
+  }
+  article.markdown h4 {
+    font-size: 1.2rem;
+    padding-left: 1.6rem;
+  }
+  article.markdown h4::before {
+    font-size: 0.84rem;
+  }
+  article.markdown h5 {
+    font-size: 1rem;
+    padding-left: 1.6rem;
+  }
+  article.markdown h5::before {
+    font-size: 0.72rem;
+  }
+  article.markdown h6 {
+    font-size: 0.8rem;
+    padding-left: 1.6rem;
+  }
+  article.markdown h6::before {
+    font-size: 0.6rem;
+  }
+  article.markdown {
+    font-size: 0.9rem;
+  }
+  article.markdown ul, article.markdown ol {
+    padding-left: 1.5rem;
+  }
+  article.markdown img {
+    width: 90%;
+  }
+  article.markdown figure {
+    margin: 0.7rem;
+  }
+  article.markdown figure pre {
+    padding: 0 1rem;
+  }
+  article.markdown figure button[aria-label="Copy code"] {
+    height: 22px;
+    width: 22px;
+  }
+}
+
+/* Phone */
+@media (max-width: 563.98px) {
+  article.markdown h1 {
+    font-size: 1.5rem;
+    padding-left: 1.4rem;
+  }
+  article.markdown h1::before {
+    font-size: 0.9rem;
+  }
+  article.markdown h2 {
+    font-size: 1.35rem;
+    padding-left: 1.4rem;
+  }
+  article.markdown h2::before {
+    font-size: 0.8rem;
+  }
+  article.markdown h3 {
+    font-size: 1.2rem;
+    padding-left: 1.4rem;
+  }
+  article.markdown h3::before {
+    font-size: 0.7rem;
+  }
+  article.markdown h4 {
+    font-size: 1.05rem;
+    padding-left: 1.4rem;
+  }
+  article.markdown h4::before {
+    font-size: 0.6rem;
+  }
+  article.markdown h5 {
+    font-size: 0.9rem;
+    padding-left: 1.4rem;
+  }
+  article.markdown h5::before {
+    font-size: 0.5rem;
+  }
+  article.markdown h6 {
+    font-size: 0.75rem;
+    padding-left: 1.4rem;
+  }
+  article.markdown h6::before {
+    font-size: 0.4rem;
+  }
+  article.markdown {
+    font-size: 0.9rem;
+  }
+  article.markdown ul, article.markdown ol {
+    padding-left: 1rem;
+  }
+  article.markdown img {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  article.markdown figure {
+    margin: 0.5rem;
+  }
+  article.markdown figure pre {
+    width: 100%;
+  }
+  article.markdown figure button[aria-label="Copy code"] {
+    height: 20px;
+    width: 20px;
+  }
+}

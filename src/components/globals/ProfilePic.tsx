@@ -1,31 +1,26 @@
-"use client"
 import React from 'react';
-import useTheme from "@/components/theme/useTheme";
 import Image from "next/image";
 
-export default function ProfilePic({size = 220}: {size?: number}) {
-    const {theme} = useTheme()
-
+/** Light and dark portraits stacked; CSS shows the one matching the theme. */
+export default function ProfilePic({size = 220, className = ""}: { size?: number, className?: string }) {
     return (
         <div
-            style={{
-                width: size,
-                height: size,
-            }}
-            className="relative rounded-full overflow-hidden">
+            style={{width: size, height: size}}
+            className={`relative rounded-full overflow-hidden ${className}`}>
             <Image
                 src="/profiles/light-pfp-sq.jpg"
-                alt="Profile Image"
+                alt="Profile picture"
                 width={size}
                 height={size}
-                className={`absolute top-0 left-0 transition-opacity duration-500 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
+                priority
+                className="absolute top-0 left-0 transition-opacity duration-500 opacity-100 dark:opacity-0"
             />
             <Image
                 src="/profiles/dark-pfp-sq.png"
-                alt="Profile Image"
+                alt=""
                 width={size}
                 height={size}
-                className={`absolute top-0 left-0 transition-opacity duration-500 ${theme === 'dark' ? 'opacity-100' : 'opacity-0'}`}
+                className="absolute top-0 left-0 transition-opacity duration-500 opacity-0 dark:opacity-100"
             />
         </div>
     )

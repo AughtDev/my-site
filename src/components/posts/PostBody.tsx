@@ -44,7 +44,38 @@ function layoutImageRows(container: HTMLElement) {
     });
 }
 
-export default function BlogPostContent({html_content}: { html_content: string }) {
+/** Renders ```mermaid blocks in the browser, and again when the theme changes. */
+function useMermaid(article_ref: React.RefObject<HTMLElement | null>, html_content: string) {
+    React.useEffect(() => {
+        const container = article_ref.current
+        const nodes = container ? Array.from(container.querySelectorAll<HTMLElement>('pre.mermaid')) : []
+        if (nodes.length === 0) return
+
+        let cancelled = false
+        let observer: MutationObserver | undefined
+        import('mermaid').then(({default: mermaid}) => {
+            const render = () => {
+                if (cancelled) return
+                const dark = document.documentElement.dataset.theme === 'dark'
+                mermaid.initialize({startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral'})
+                nodes.forEach(node => {
+                    node.removeAttribute('data-processed')
+                    node.textContent = node.dataset.source ?? node.textContent
+                })
+                mermaid.run({nodes}).catch(err => console.error("Mermaid failed to render", err))
+            }
+            render()
+            observer = new MutationObserver(render)
+            observer.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']})
+        })
+        return () => {
+            cancelled = true
+            observer?.disconnect()
+        }
+    }, [article_ref, html_content])
+}
+
+export default function PostBody({html_content}: { html_content: string }) {
     const article_ref = React.useRef<HTMLElement>(null);
 
     React.useLayoutEffect(() => {
@@ -57,10 +88,10 @@ export default function BlogPostContent({html_content}: { html_content: string }
         return () => observer.disconnect()
     }, [html_content])
 
+    useMermaid(article_ref, html_content)
+
     return (
-        <article
-            ref={article_ref}
-            className="markdown w-full max-w-[97vw] px-4 pt-24 pb-16 tab:w-5/6 tab:px-2 tab:pt-20 desk:w-4/6 desk:px-0 desk:pt-0">
+        <article ref={article_ref} className="markdown w-full pb-16">
             <div dangerouslySetInnerHTML={{__html: html_content}}/>
         </article>
     )

@@ -1,0 +1,13 @@
+# One entry per project (or research thread). Posts join a group with
+# `project: <key>` in their frontmatter. Everything but the key is optional.
+#
+# <key>:
+#   name: Display name
+#   description: One line shown under the group header
+#   github: https://github.com/...
+#   site: https://...
+
+wakawaka:
+  name: WakaWaka
+  description: A local-first WakaTime client for Android that keeps your whole coding history on your phone.
+  github: https://github.com/AughtDev/WakaWaka

@@ -1,13 +1,8 @@
-import React from 'react';
-import BlogPostsList from "@/components/blog/PostsList";
-import {listBlogPosts} from "@/utils/markdown";
+import type {Metadata} from "next";
+import SectionPage from "@/components/posts/SectionPage";
 
-export default function Blog() {
-    const blog_posts = listBlogPosts();
+export const metadata: Metadata = {title: "Blog"}
 
-    return (
-        <div className="flex flex-col items-center w-full h-full">
-            <BlogPostsList posts={blog_posts}/>
-        </div>
-    )
+export default function Page() {
+    return <SectionPage section="blog"/>
 }

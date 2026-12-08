@@ -2,7 +2,8 @@
 date: 2025-10-02
 title: WakaWaka
 description: WakaWaka is a free, open-source WakaTime client for Android that stores all your coding stats locally on your phone. It provides a simple dashboard with goal setting, streak tracking, and home screen widgets to visualize your progress.
-github_link: https://github.com/AughtDev/WakaWaka
+project: wakawaka
+tags: [android]
 
 ---
 

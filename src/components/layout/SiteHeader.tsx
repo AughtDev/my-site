@@ -5,9 +5,12 @@ import {usePathname} from "next/navigation";
 import ProfilePic from "@/components/globals/ProfilePic";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 
-const TABS = [
-    {label: "Home", href: "/"},
+const TABS: { label: string, href: string, className?: string }[] = [
+    // On phones the portrait on the left is the way home, to leave room for the other tabs.
+    {label: "Home", href: "/", className: "hidden tab:inline"},
     {label: "Blog", href: "/blog"},
+    {label: "Projects", href: "/projects"},
+    {label: "Research", href: "/research"},
 ]
 
 function isActive(pathname: string, href: string): boolean {
@@ -30,13 +33,13 @@ export default function SiteHeader() {
                 </span>
             </Link>
 
-            <nav className="mr-4 flex flex-row items-center space-x-8 rounded-3xl bg-glass px-5 py-3 backdrop-blur-md desk:mr-5">
-                <div className="flex flex-row space-x-8">
+            <nav className="mr-1 flex flex-row items-center gap-4 rounded-3xl bg-glass px-4 py-3 backdrop-blur-md tab:mr-4 tab:gap-6 tab:px-5 desk:mr-5 desk:gap-8">
+                <div className="flex flex-row gap-4 tab:gap-6 desk:gap-8">
                     {TABS.map(tab => (
                         <Link
                             key={tab.href}
                             href={tab.href}
-                            className={`text-[1.3rem] uppercase ${isActive(pathname, tab.href) ? "text-red-300" : ""}`}>
+                            className={`text-sm uppercase tab:text-lg desk:text-[1.3rem] ${tab.className ?? ""} ${isActive(pathname, tab.href) ? "text-red-300" : ""}`}>
                             {tab.label}
                         </Link>
                     ))}
